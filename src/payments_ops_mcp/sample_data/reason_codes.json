@@ -1,0 +1,76 @@
+{
+  "_note": "Simplified, illustrative reference for triage. Always check the current card network rules and your acquirer's guidance before responding to a dispute.",
+  "categories": {
+    "fraud": {
+      "label": "Fraud / unauthorised",
+      "evidence": [
+        "3-D Secure authentication result",
+        "AVS and CVV match results",
+        "Device, IP or account match to earlier undisputed orders",
+        "Proof of delivery to the cardholder's billing address",
+        "History of prior undisputed orders from the same customer"
+      ],
+      "notes": "A successful 3-D Secure authentication usually shifts fraud liability to the issuer."
+    },
+    "not_received": {
+      "label": "Goods or services not received",
+      "evidence": [
+        "Carrier tracking showing delivery",
+        "Proof of delivery (signature or photo)",
+        "Customer communication confirming receipt or use"
+      ],
+      "notes": "Tracking alone is weaker than signed or photographed proof of delivery."
+    },
+    "not_as_described": {
+      "label": "Not as described or defective",
+      "evidence": [
+        "Product description as shown at the time of purchase",
+        "Return and refund policy shown at checkout",
+        "Customer communication, including any return or replacement offered"
+      ],
+      "notes": "Hard to win without a record of the customer contact and a fair resolution offered."
+    },
+    "credit_not_processed": {
+      "label": "Credit not processed",
+      "evidence": [
+        "Proof the refund was issued (date, amount, reference)",
+        "Refund policy shown at checkout, if no refund was owed"
+      ],
+      "notes": "If the refund was already issued, proof of it usually wins the case."
+    },
+    "duplicate": {
+      "label": "Duplicate processing",
+      "evidence": [
+        "Proof the charges belong to separate orders",
+        "Proof the duplicate charge was already refunded"
+      ],
+      "notes": "If the charge really was duplicated, accept and fix the root cause rather than fight."
+    },
+    "cancelled_recurring": {
+      "label": "Cancelled recurring transaction",
+      "evidence": [
+        "Cancellation policy the customer agreed to",
+        "Proof no cancellation request was received before billing",
+        "Usage after the disputed billing date"
+      ],
+      "notes": ""
+    }
+  },
+  "codes": {
+    "visa": {
+      "10.4": {"name": "Other Fraud - Card-Absent Environment", "category": "fraud"},
+      "12.6.1": {"name": "Duplicate Processing", "category": "duplicate"},
+      "13.1": {"name": "Merchandise/Services Not Received", "category": "not_received"},
+      "13.2": {"name": "Cancelled Recurring Transaction", "category": "cancelled_recurring"},
+      "13.3": {"name": "Not as Described or Defective Merchandise/Services", "category": "not_as_described"},
+      "13.6": {"name": "Credit Not Processed", "category": "credit_not_processed"}
+    },
+    "mastercard": {
+      "4834": {"name": "Point-of-Interaction Error (incl. duplicate processing)", "category": "duplicate"},
+      "4837": {"name": "No Cardholder Authorization", "category": "fraud"},
+      "4853": {"name": "Cardholder Dispute", "category": "not_as_described"},
+      "4855": {"name": "Goods or Services Not Provided", "category": "not_received"},
+      "4863": {"name": "Cardholder Does Not Recognize - Potential Fraud", "category": "fraud"}
+    }
+  }
+}

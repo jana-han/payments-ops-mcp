@@ -1,0 +1,62 @@
+[
+  {
+    "dispute_id": "DSP-201",
+    "order_id": "ORD-1003",
+    "network": "visa",
+    "reason_code": "13.1",
+    "amount_minor": 15900,
+    "opened_at": "2026-10-20",
+    "respond_by": "2026-11-12",
+    "status": "needs_response"
+  },
+  {
+    "dispute_id": "DSP-202",
+    "order_id": "ORD-1009",
+    "network": "mastercard",
+    "reason_code": "4837",
+    "amount_minor": 8999,
+    "opened_at": "2026-10-22",
+    "respond_by": "2026-11-14",
+    "status": "needs_response"
+  },
+  {
+    "dispute_id": "DSP-203",
+    "order_id": "ORD-1015",
+    "network": "visa",
+    "reason_code": "13.3",
+    "amount_minor": 2499,
+    "opened_at": "2026-10-24",
+    "respond_by": "2026-11-16",
+    "status": "needs_response"
+  },
+  {
+    "dispute_id": "DSP-204",
+    "order_id": "ORD-1020",
+    "network": "visa",
+    "reason_code": "12.6.1",
+    "amount_minor": 15900,
+    "opened_at": "2026-10-25",
+    "respond_by": "2026-11-17",
+    "status": "needs_response"
+  },
+  {
+    "dispute_id": "DSP-205",
+    "order_id": "ORD-1030",
+    "network": "visa",
+    "reason_code": "13.6",
+    "amount_minor": 12900,
+    "opened_at": "2026-10-27",
+    "respond_by": "2026-11-19",
+    "status": "needs_response"
+  },
+  {
+    "dispute_id": "DSP-206",
+    "order_id": "ORD-1033",
+    "network": "mastercard",
+    "reason_code": "4853",
+    "amount_minor": 8999,
+    "opened_at": "2026-10-14",
+    "respond_by": "2026-11-07",
+    "status": "needs_response"
+  }
+]

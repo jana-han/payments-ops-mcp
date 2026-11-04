@@ -1,0 +1,18 @@
+[
+  {
+    "bank_txn_id": "BNK-20261001",
+    "value_date": "2026-10-02",
+    "amount_minor": 88027,
+    "currency": "USD",
+    "reference": "ACMEPAY PAYOUT PO-20261001",
+    "payout_batch_id": "PO-20261001"
+  },
+  {
+    "bank_txn_id": "BNK-20261002",
+    "value_date": "2026-10-03",
+    "amount_minor": 133198,
+    "currency": "USD",
+    "reference": "ACMEPAY PAYOUT PO-20261002",
+    "payout_batch_id": "PO-20261002"
+  }
+]

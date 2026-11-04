@@ -1,0 +1,759 @@
+[
+  {
+    "order_id": "ORD-1001",
+    "created_at": "2026-10-01T09:17:00Z",
+    "amount_minor": 2499,
+    "currency": "USD",
+    "status": "captured",
+    "customer_id": "CUS-115",
+    "evidence": {
+      "three_ds_authenticated": true,
+      "avs_match": true,
+      "cvv_match": true,
+      "delivery": {
+        "status": "delivered",
+        "tracking_id": "TRK872246",
+        "proof_of_delivery": true
+      },
+      "customer_contacted": false,
+      "prior_undisputed_orders": 4
+    },
+    "refunded_minor": 0
+  },
+  {
+    "order_id": "ORD-1002",
+    "created_at": "2026-10-01T10:02:00Z",
+    "amount_minor": 2499,
+    "currency": "USD",
+    "status": "captured",
+    "customer_id": "CUS-101",
+    "evidence": {
+      "three_ds_authenticated": true,
+      "avs_match": true,
+      "cvv_match": true,
+      "delivery": {
+        "status": "delivered",
+        "tracking_id": "TRK343962",
+        "proof_of_delivery": true
+      },
+      "customer_contacted": true,
+      "prior_undisputed_orders": 1
+    },
+    "refunded_minor": 0
+  },
+  {
+    "order_id": "ORD-1003",
+    "created_at": "2026-10-01T11:28:00Z",
+    "amount_minor": 15900,
+    "currency": "USD",
+    "status": "captured",
+    "customer_id": "CUS-137",
+    "evidence": {
+      "three_ds_authenticated": true,
+      "avs_match": true,
+      "cvv_match": true,
+      "delivery": {
+        "status": "delivered",
+        "tracking_id": "TRK483920",
+        "proof_of_delivery": true
+      },
+      "customer_contacted": true,
+      "prior_undisputed_orders": 3
+    },
+    "refunded_minor": 0
+  },
+  {
+    "order_id": "ORD-1004",
+    "created_at": "2026-10-01T12:13:00Z",
+    "amount_minor": 7900,
+    "currency": "USD",
+    "status": "captured",
+    "customer_id": "CUS-121",
+    "evidence": {
+      "three_ds_authenticated": true,
+      "avs_match": true,
+      "cvv_match": true,
+      "delivery": {
+        "status": "delivered",
+        "tracking_id": "TRK498382",
+        "proof_of_delivery": true
+      },
+      "customer_contacted": false,
+      "prior_undisputed_orders": 4
+    },
+    "refunded_minor": 0
+  },
+  {
+    "order_id": "ORD-1005",
+    "created_at": "2026-10-01T13:46:00Z",
+    "amount_minor": 5499,
+    "currency": "USD",
+    "status": "captured",
+    "customer_id": "CUS-129",
+    "evidence": {
+      "three_ds_authenticated": false,
+      "avs_match": true,
+      "cvv_match": true,
+      "delivery": {
+        "status": "delivered",
+        "tracking_id": "TRK496922",
+        "proof_of_delivery": true
+      },
+      "customer_contacted": true,
+      "prior_undisputed_orders": 5
+    },
+    "refunded_minor": 0
+  },
+  {
+    "order_id": "ORD-1006",
+    "created_at": "2026-10-01T14:23:00Z",
+    "amount_minor": 24900,
+    "currency": "USD",
+    "status": "captured",
+    "customer_id": "CUS-136",
+    "evidence": {
+      "three_ds_authenticated": false,
+      "avs_match": true,
+      "cvv_match": true,
+      "delivery": {
+        "status": "delivered",
+        "tracking_id": "TRK172933",
+        "proof_of_delivery": true
+      },
+      "customer_contacted": true,
+      "prior_undisputed_orders": 2
+    },
+    "refunded_minor": 0
+  },
+  {
+    "order_id": "ORD-1007",
+    "created_at": "2026-10-01T15:55:00Z",
+    "amount_minor": 2499,
+    "currency": "USD",
+    "status": "captured",
+    "customer_id": "CUS-106",
+    "evidence": {
+      "three_ds_authenticated": false,
+      "avs_match": true,
+      "cvv_match": true,
+      "delivery": {
+        "status": "delivered",
+        "tracking_id": "TRK575435",
+        "proof_of_delivery": true
+      },
+      "customer_contacted": true,
+      "prior_undisputed_orders": 2
+    },
+    "refunded_minor": 0
+  },
+  {
+    "order_id": "ORD-1008",
+    "created_at": "2026-10-01T16:17:00Z",
+    "amount_minor": 7900,
+    "currency": "USD",
+    "status": "captured",
+    "customer_id": "CUS-104",
+    "evidence": {
+      "three_ds_authenticated": true,
+      "avs_match": true,
+      "cvv_match": true,
+      "delivery": {
+        "status": "delivered",
+        "tracking_id": "TRK279451",
+        "proof_of_delivery": true
+      },
+      "customer_contacted": true,
+      "prior_undisputed_orders": 3
+    },
+    "refunded_minor": 0
+  },
+  {
+    "order_id": "ORD-1009",
+    "created_at": "2026-10-01T17:59:00Z",
+    "amount_minor": 8999,
+    "currency": "USD",
+    "status": "captured",
+    "customer_id": "CUS-140",
+    "evidence": {
+      "three_ds_authenticated": true,
+      "avs_match": true,
+      "cvv_match": true,
+      "delivery": {
+        "status": "delivered",
+        "tracking_id": "TRK330283",
+        "proof_of_delivery": true
+      },
+      "customer_contacted": false,
+      "prior_undisputed_orders": 4
+    },
+    "refunded_minor": 0
+  },
+  {
+    "order_id": "ORD-1010",
+    "created_at": "2026-10-01T18:02:00Z",
+    "amount_minor": 1999,
+    "currency": "USD",
+    "status": "captured",
+    "customer_id": "CUS-120",
+    "evidence": {
+      "three_ds_authenticated": true,
+      "avs_match": true,
+      "cvv_match": true,
+      "delivery": {
+        "status": "delivered",
+        "tracking_id": "TRK169403",
+        "proof_of_delivery": true
+      },
+      "customer_contacted": false,
+      "prior_undisputed_orders": 5
+    },
+    "refunded_minor": 0
+  },
+  {
+    "order_id": "ORD-1011",
+    "created_at": "2026-10-01T19:31:00Z",
+    "amount_minor": 7900,
+    "currency": "USD",
+    "status": "captured",
+    "customer_id": "CUS-125",
+    "evidence": {
+      "three_ds_authenticated": true,
+      "avs_match": false,
+      "cvv_match": true,
+      "delivery": {
+        "status": "delivered",
+        "tracking_id": "TRK774079",
+        "proof_of_delivery": true
+      },
+      "customer_contacted": true,
+      "prior_undisputed_orders": 1
+    },
+    "refunded_minor": 0
+  },
+  {
+    "order_id": "ORD-1012",
+    "created_at": "2026-10-01T20:47:00Z",
+    "amount_minor": 15900,
+    "currency": "USD",
+    "status": "captured",
+    "customer_id": "CUS-137",
+    "evidence": {
+      "three_ds_authenticated": true,
+      "avs_match": true,
+      "cvv_match": true,
+      "delivery": {
+        "status": "delivered",
+        "tracking_id": "TRK711878",
+        "proof_of_delivery": true
+      },
+      "customer_contacted": true,
+      "prior_undisputed_orders": 1
+    },
+    "refunded_minor": 0
+  },
+  {
+    "order_id": "ORD-1013",
+    "created_at": "2026-10-02T09:48:00Z",
+    "amount_minor": 15900,
+    "currency": "USD",
+    "status": "captured",
+    "customer_id": "CUS-103",
+    "evidence": {
+      "three_ds_authenticated": true,
+      "avs_match": false,
+      "cvv_match": true,
+      "delivery": {
+        "status": "delivered",
+        "tracking_id": "TRK260265",
+        "proof_of_delivery": true
+      },
+      "customer_contacted": false,
+      "prior_undisputed_orders": 3
+    },
+    "refunded_minor": 0
+  },
+  {
+    "order_id": "ORD-1014",
+    "created_at": "2026-10-02T10:24:00Z",
+    "amount_minor": 24900,
+    "currency": "USD",
+    "status": "captured",
+    "customer_id": "CUS-138",
+    "evidence": {
+      "three_ds_authenticated": true,
+      "avs_match": false,
+      "cvv_match": true,
+      "delivery": {
+        "status": "delivered",
+        "tracking_id": "TRK654816",
+        "proof_of_delivery": true
+      },
+      "customer_contacted": false,
+      "prior_undisputed_orders": 0
+    },
+    "refunded_minor": 0
+  },
+  {
+    "order_id": "ORD-1015",
+    "created_at": "2026-10-02T11:34:00Z",
+    "amount_minor": 2499,
+    "currency": "USD",
+    "status": "captured",
+    "customer_id": "CUS-117",
+    "evidence": {
+      "three_ds_authenticated": false,
+      "avs_match": true,
+      "cvv_match": true,
+      "delivery": {
+        "status": "delivered",
+        "tracking_id": "TRK118204",
+        "proof_of_delivery": false
+      },
+      "customer_contacted": false,
+      "prior_undisputed_orders": 3
+    },
+    "refunded_minor": 0
+  },
+  {
+    "order_id": "ORD-1016",
+    "created_at": "2026-10-02T12:56:00Z",
+    "amount_minor": 1999,
+    "currency": "USD",
+    "status": "captured",
+    "customer_id": "CUS-116",
+    "evidence": {
+      "three_ds_authenticated": false,
+      "avs_match": false,
+      "cvv_match": true,
+      "delivery": {
+        "status": "delivered",
+        "tracking_id": "TRK898975",
+        "proof_of_delivery": true
+      },
+      "customer_contacted": false,
+      "prior_undisputed_orders": 6
+    },
+    "refunded_minor": 0
+  },
+  {
+    "order_id": "ORD-1017",
+    "created_at": "2026-10-02T13:32:00Z",
+    "amount_minor": 5499,
+    "currency": "USD",
+    "status": "captured",
+    "customer_id": "CUS-138",
+    "evidence": {
+      "three_ds_authenticated": false,
+      "avs_match": true,
+      "cvv_match": true,
+      "delivery": {
+        "status": "delivered",
+        "tracking_id": "TRK492077",
+        "proof_of_delivery": false
+      },
+      "customer_contacted": false,
+      "prior_undisputed_orders": 6
+    },
+    "refunded_minor": 0
+  },
+  {
+    "order_id": "ORD-1018",
+    "created_at": "2026-10-02T14:38:00Z",
+    "amount_minor": 15900,
+    "currency": "USD",
+    "status": "captured",
+    "customer_id": "CUS-120",
+    "evidence": {
+      "three_ds_authenticated": false,
+      "avs_match": true,
+      "cvv_match": true,
+      "delivery": {
+        "status": "delivered",
+        "tracking_id": "TRK217301",
+        "proof_of_delivery": false
+      },
+      "customer_contacted": false,
+      "prior_undisputed_orders": 6
+    },
+    "refunded_minor": 0
+  },
+  {
+    "order_id": "ORD-1019",
+    "created_at": "2026-10-02T15:15:00Z",
+    "amount_minor": 5499,
+    "currency": "USD",
+    "status": "captured",
+    "customer_id": "CUS-136",
+    "evidence": {
+      "three_ds_authenticated": true,
+      "avs_match": false,
+      "cvv_match": true,
+      "delivery": {
+        "status": "delivered",
+        "tracking_id": "TRK189814",
+        "proof_of_delivery": false
+      },
+      "customer_contacted": false,
+      "prior_undisputed_orders": 6
+    },
+    "refunded_minor": 0
+  },
+  {
+    "order_id": "ORD-1020",
+    "created_at": "2026-10-02T16:08:00Z",
+    "amount_minor": 15900,
+    "currency": "USD",
+    "status": "captured",
+    "customer_id": "CUS-130",
+    "evidence": {
+      "three_ds_authenticated": false,
+      "avs_match": false,
+      "cvv_match": true,
+      "delivery": {
+        "status": "delivered",
+        "tracking_id": "TRK273148",
+        "proof_of_delivery": true
+      },
+      "customer_contacted": false,
+      "prior_undisputed_orders": 3
+    },
+    "refunded_minor": 0
+  },
+  {
+    "order_id": "ORD-1021",
+    "created_at": "2026-10-02T17:48:00Z",
+    "amount_minor": 4999,
+    "currency": "USD",
+    "status": "captured",
+    "customer_id": "CUS-112",
+    "evidence": {
+      "three_ds_authenticated": false,
+      "avs_match": true,
+      "cvv_match": true,
+      "delivery": {
+        "status": "delivered",
+        "tracking_id": "TRK518373",
+        "proof_of_delivery": false
+      },
+      "customer_contacted": false,
+      "prior_undisputed_orders": 3
+    },
+    "refunded_minor": 0
+  },
+  {
+    "order_id": "ORD-1022",
+    "created_at": "2026-10-02T18:15:00Z",
+    "amount_minor": 15900,
+    "currency": "USD",
+    "status": "captured",
+    "customer_id": "CUS-114",
+    "evidence": {
+      "three_ds_authenticated": true,
+      "avs_match": true,
+      "cvv_match": true,
+      "delivery": {
+        "status": "delivered",
+        "tracking_id": "TRK122056",
+        "proof_of_delivery": true
+      },
+      "customer_contacted": true,
+      "prior_undisputed_orders": 1
+    },
+    "refunded_minor": 0
+  },
+  {
+    "order_id": "ORD-1023",
+    "created_at": "2026-10-02T19:40:00Z",
+    "amount_minor": 1999,
+    "currency": "USD",
+    "status": "captured",
+    "customer_id": "CUS-103",
+    "evidence": {
+      "three_ds_authenticated": true,
+      "avs_match": true,
+      "cvv_match": true,
+      "delivery": {
+        "status": "delivered",
+        "tracking_id": "TRK132938",
+        "proof_of_delivery": false
+      },
+      "customer_contacted": true,
+      "prior_undisputed_orders": 1
+    },
+    "refunded_minor": 0
+  },
+  {
+    "order_id": "ORD-1024",
+    "created_at": "2026-10-02T20:13:00Z",
+    "amount_minor": 5499,
+    "currency": "USD",
+    "status": "captured",
+    "customer_id": "CUS-134",
+    "evidence": {
+      "three_ds_authenticated": false,
+      "avs_match": true,
+      "cvv_match": true,
+      "delivery": {
+        "status": "delivered",
+        "tracking_id": "TRK698782",
+        "proof_of_delivery": true
+      },
+      "customer_contacted": true,
+      "prior_undisputed_orders": 3
+    },
+    "refunded_minor": 0
+  },
+  {
+    "order_id": "ORD-1025",
+    "created_at": "2026-10-03T09:06:00Z",
+    "amount_minor": 8999,
+    "currency": "USD",
+    "status": "captured",
+    "customer_id": "CUS-127",
+    "evidence": {
+      "three_ds_authenticated": true,
+      "avs_match": true,
+      "cvv_match": true,
+      "delivery": {
+        "status": "delivered",
+        "tracking_id": "TRK531071",
+        "proof_of_delivery": true
+      },
+      "customer_contacted": false,
+      "prior_undisputed_orders": 5
+    },
+    "refunded_minor": 0
+  },
+  {
+    "order_id": "ORD-1026",
+    "created_at": "2026-10-03T10:46:00Z",
+    "amount_minor": 2499,
+    "currency": "USD",
+    "status": "captured",
+    "customer_id": "CUS-121",
+    "evidence": {
+      "three_ds_authenticated": true,
+      "avs_match": true,
+      "cvv_match": true,
+      "delivery": {
+        "status": "delivered",
+        "tracking_id": "TRK214576",
+        "proof_of_delivery": true
+      },
+      "customer_contacted": true,
+      "prior_undisputed_orders": 3
+    },
+    "refunded_minor": 0
+  },
+  {
+    "order_id": "ORD-1027",
+    "created_at": "2026-10-03T11:17:00Z",
+    "amount_minor": 3450,
+    "currency": "USD",
+    "status": "captured",
+    "customer_id": "CUS-129",
+    "evidence": {
+      "three_ds_authenticated": true,
+      "avs_match": true,
+      "cvv_match": true,
+      "delivery": {
+        "status": "delivered",
+        "tracking_id": "TRK179046",
+        "proof_of_delivery": true
+      },
+      "customer_contacted": false,
+      "prior_undisputed_orders": 4
+    },
+    "refunded_minor": 0
+  },
+  {
+    "order_id": "ORD-1028",
+    "created_at": "2026-10-03T12:34:00Z",
+    "amount_minor": 2499,
+    "currency": "USD",
+    "status": "captured",
+    "customer_id": "CUS-100",
+    "evidence": {
+      "three_ds_authenticated": true,
+      "avs_match": false,
+      "cvv_match": true,
+      "delivery": {
+        "status": "delivered",
+        "tracking_id": "TRK890170",
+        "proof_of_delivery": false
+      },
+      "customer_contacted": true,
+      "prior_undisputed_orders": 3
+    },
+    "refunded_minor": 0
+  },
+  {
+    "order_id": "ORD-1029",
+    "created_at": "2026-10-03T13:25:00Z",
+    "amount_minor": 12900,
+    "currency": "USD",
+    "status": "captured",
+    "customer_id": "CUS-103",
+    "evidence": {
+      "three_ds_authenticated": true,
+      "avs_match": true,
+      "cvv_match": true,
+      "delivery": {
+        "status": "delivered",
+        "tracking_id": "TRK102260",
+        "proof_of_delivery": false
+      },
+      "customer_contacted": true,
+      "prior_undisputed_orders": 6
+    },
+    "refunded_minor": 0
+  },
+  {
+    "order_id": "ORD-1030",
+    "created_at": "2026-10-03T14:44:00Z",
+    "amount_minor": 12900,
+    "currency": "USD",
+    "status": "captured",
+    "customer_id": "CUS-135",
+    "evidence": {
+      "three_ds_authenticated": true,
+      "avs_match": true,
+      "cvv_match": true,
+      "delivery": {
+        "status": "delivered",
+        "tracking_id": "TRK610311",
+        "proof_of_delivery": true
+      },
+      "customer_contacted": true,
+      "prior_undisputed_orders": 0
+    },
+    "refunded_minor": 12900,
+    "refund_issued_at": "2026-10-06T10:12:00Z"
+  },
+  {
+    "order_id": "ORD-1031",
+    "created_at": "2026-10-03T15:03:00Z",
+    "amount_minor": 24900,
+    "currency": "USD",
+    "status": "captured",
+    "customer_id": "CUS-120",
+    "evidence": {
+      "three_ds_authenticated": false,
+      "avs_match": true,
+      "cvv_match": true,
+      "delivery": {
+        "status": "delivered",
+        "tracking_id": "TRK712554",
+        "proof_of_delivery": true
+      },
+      "customer_contacted": false,
+      "prior_undisputed_orders": 4
+    },
+    "refunded_minor": 0
+  },
+  {
+    "order_id": "ORD-1032",
+    "created_at": "2026-10-03T16:32:00Z",
+    "amount_minor": 3450,
+    "currency": "USD",
+    "status": "captured",
+    "customer_id": "CUS-105",
+    "evidence": {
+      "three_ds_authenticated": true,
+      "avs_match": false,
+      "cvv_match": true,
+      "delivery": {
+        "status": "delivered",
+        "tracking_id": "TRK171849",
+        "proof_of_delivery": true
+      },
+      "customer_contacted": false,
+      "prior_undisputed_orders": 1
+    },
+    "refunded_minor": 0
+  },
+  {
+    "order_id": "ORD-1033",
+    "created_at": "2026-10-03T17:56:00Z",
+    "amount_minor": 8999,
+    "currency": "USD",
+    "status": "captured",
+    "customer_id": "CUS-136",
+    "evidence": {
+      "three_ds_authenticated": true,
+      "avs_match": true,
+      "cvv_match": true,
+      "delivery": {
+        "status": "delivered",
+        "tracking_id": "TRK771045",
+        "proof_of_delivery": false
+      },
+      "customer_contacted": true,
+      "prior_undisputed_orders": 5
+    },
+    "refunded_minor": 0
+  },
+  {
+    "order_id": "ORD-1034",
+    "created_at": "2026-10-03T18:20:00Z",
+    "amount_minor": 24900,
+    "currency": "USD",
+    "status": "captured",
+    "customer_id": "CUS-116",
+    "evidence": {
+      "three_ds_authenticated": true,
+      "avs_match": true,
+      "cvv_match": true,
+      "delivery": {
+        "status": "delivered",
+        "tracking_id": "TRK850981",
+        "proof_of_delivery": true
+      },
+      "customer_contacted": true,
+      "prior_undisputed_orders": 1
+    },
+    "refunded_minor": 0
+  },
+  {
+    "order_id": "ORD-1035",
+    "created_at": "2026-10-03T19:59:00Z",
+    "amount_minor": 5499,
+    "currency": "USD",
+    "status": "captured",
+    "customer_id": "CUS-104",
+    "evidence": {
+      "three_ds_authenticated": true,
+      "avs_match": true,
+      "cvv_match": true,
+      "delivery": {
+        "status": "delivered",
+        "tracking_id": "TRK751332",
+        "proof_of_delivery": false
+      },
+      "customer_contacted": false,
+      "prior_undisputed_orders": 0
+    },
+    "refunded_minor": 0
+  },
+  {
+    "order_id": "ORD-1036",
+    "created_at": "2026-10-03T20:16:00Z",
+    "amount_minor": 15900,
+    "currency": "USD",
+    "status": "captured",
+    "customer_id": "CUS-108",
+    "evidence": {
+      "three_ds_authenticated": true,
+      "avs_match": false,
+      "cvv_match": true,
+      "delivery": {
+        "status": "delivered",
+        "tracking_id": "TRK172132",
+        "proof_of_delivery": false
+      },
+      "customer_contacted": true,
+      "prior_undisputed_orders": 1
+    },
+    "refunded_minor": 0
+  }
+]

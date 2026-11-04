@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "payments-ops": {
+      "command": "payments-ops-mcp",
+      "env": {
+        "PAYMENTS_OPS_DATA_DIR": ""
+      }
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "refund_window_days": 30,
+  "auto_approve_max_minor": 10000,
+  "block_refund_when_dispute_open": true,
+  "contract_fee": {
+    "percent": 0.029,
+    "fixed_minor": 30
+  },
+  "fee_tolerance_minor": 1,
+  "currency": "USD"
+}

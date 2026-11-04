@@ -1,0 +1,27 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "payments-ops-mcp"
+version = "0.1.0"
+description = "Read-only MCP server for three-way payment reconciliation, chargeback triage and refund policy checks."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+authors = [{ name = "Janahan Thavendran" }]
+keywords = ["mcp", "model-context-protocol", "payments", "reconciliation", "chargebacks", "agents"]
+dependencies = ["mcp>=1.2"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+payments-ops-mcp = "payments_ops_mcp.server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/payments_ops_mcp"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
