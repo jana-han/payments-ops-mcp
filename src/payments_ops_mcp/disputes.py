@@ -129,10 +129,14 @@ def triage(ds: Dataset, dispute_id: str, as_of: str | None = None) -> dict[str, 
         if category == "duplicate":
             action = "Accept, and refund the extra capture if the dispute does not already cover it. Add idempotency keys to captures."
 
+    currency = ds.policy.get("currency", "USD")
+    terms = ds.terms_on(d["opened_at"])
+    cb_fee = terms.get("chargeback_fee_minor", 0) if terms else 0
     return {
         "dispute_id": dispute_id,
         "order_id": d["order_id"],
-        "amount": money(d["amount_minor"], ds.policy.get("currency", "USD")),
+        "amount": money(d["amount_minor"], currency),
+        "cost_if_lost": money(d["amount_minor"] + cb_fee, currency) + (f" (incl. {money(cb_fee, currency)} chargeback fee)" if cb_fee else ""),
         "reason": f"{d['network'].title()} {d['reason_code']} - {code['name']}",
         "category": cat["label"],
         "respond_by": d["respond_by"],

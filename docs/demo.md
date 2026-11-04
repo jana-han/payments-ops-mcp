@@ -42,7 +42,8 @@ Every block below is real output from the tools on the bundled sample data, gene
       "payout_batch_id": "PO-20261003",
       "expected": "USD 1,228.03",
       "received": null,
-      "status": "missing"
+      "status": "missing",
+      "due": "2026-10-04"
     }
   ]
 }
@@ -55,10 +56,10 @@ Breaks found:
 | `BRK-missing_at_psp-ORD-1007` | ORD-1007 is captured in the ledger for USD 24.99 but has no PSP capture. |
 | `BRK-amount_mismatch-ORD-1012` | Ledger USD 159.00 vs PSP USD 49.99 (TX-5011); difference -USD 109.01. |
 | `BRK-duplicate_capture-ORD-1020` | ORD-1020 was captured 2 times (TX-5019, TX-5020). Extra money taken: USD 159.00. |
-| `BRK-fee_mismatch-TX-5025` | TX-5025 (ORD-1025) fee USD 3.45 vs contracted USD 2.91; overcharge USD 0.54. |
+| `BRK-fee_mismatch-TX-5025` | TX-5025 (ORD-1025) fee USD 3.45 vs contracted USD 2.91 (2.9% + USD 0.30, contract acmepay-2026-01-01); overcharge USD 0.54. |
 | `BRK-missing_in_ledger-TX-5037` | TX-5037 captured USD 65.00 for ORD-9999, which is not in the ledger. |
 | `BRK-settlement_mismatch-PO-20261002` | PSP payout PO-20261002 expected USD 1,344.48, bank received USD 1,331.98 on 2026-10-03 (BNK-20261002); difference -USD 12.50. |
-| `BRK-missing_settlement-PO-20261003` | PSP payout PO-20261003 for USD 1,228.03 has no matching bank deposit. |
+| `BRK-missing_settlement-PO-20261003` | PSP payout PO-20261003 for USD 1,228.03 was due by 2026-10-04 and has no matching bank deposit. |
 
 
 ## 2. Dig into the duplicate capture

@@ -7,7 +7,7 @@ AS_OF = "2026-11-05"
 
 @pytest.fixture(scope="module")
 def ds():
-    return data.load()
+    return data.load(data.SAMPLE_DIR)
 
 
 def test_reconcile_finds_every_planted_break(ds):
@@ -100,6 +100,26 @@ def test_refund_outside_window_needs_review(ds):
     assert refunds.check_refund(ds, "ORD-1004", 1000, "late", "2026-12-31")["decision"] == "needs_human_review"
 
 
-def test_custom_data_dir_missing_files(tmp_path):
-    with pytest.raises(FileNotFoundError):
-        data.load(tmp_path)
+def test_empty_workspace_falls_back_to_sample():
+    assert data.load().source == "sample"
+
+
+def test_sample_data_is_read_only():
+    with pytest.raises(PermissionError):
+        data.write(data.SAMPLE_DIR, "orders", [])
+
+
+def test_payout_not_yet_due_is_in_transit(ds):
+    report = reconciliation.reconcile(ds, as_of="2026-10-03")
+    status = {s["payout_batch_id"]: s["status"] for s in report["settlements"]}
+    assert status["PO-20261003"] == "in_transit"
+    assert "BRK-missing_settlement-PO-20261003" not in {b["break_id"] for b in report["breaks"]}
+
+
+def test_fee_break_names_contract_version(ds):
+    fee = next(b for b in reconciliation.reconcile(ds)["breaks"] if b["type"] == "fee_mismatch")
+    assert fee["contract_version"] == "acmepay-2026-01-01"
+
+
+def test_triage_includes_chargeback_fee(ds):
+    assert "chargeback fee" in disputes.triage(ds, "DSP-201", AS_OF)["cost_if_lost"]

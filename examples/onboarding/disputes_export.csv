@@ -1,0 +1,7 @@
+dispute_id,order_id,card_brand,reason_code,amount,created,evidence_due_by,status
+DSP-201,ORD-1003,VISA,13.1,159.00,2026-10-20,2026-11-12,needs_response
+DSP-202,ORD-1009,MASTERCARD,4837,89.99,2026-10-22,2026-11-14,needs_response
+DSP-203,ORD-1015,VISA,13.3,24.99,2026-10-24,2026-11-16,needs_response
+DSP-204,ORD-1020,VISA,12.6.1,159.00,2026-10-25,2026-11-17,needs_response
+DSP-205,ORD-1030,VISA,13.6,129.00,2026-10-27,2026-11-19,needs_response
+DSP-206,ORD-1033,MASTERCARD,4853,89.99,2026-10-14,2026-11-07,needs_response

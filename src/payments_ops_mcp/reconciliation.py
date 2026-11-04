@@ -8,6 +8,7 @@ Everything is read-only: the functions report breaks, they never change data.
 from __future__ import annotations
 
 from collections import defaultdict
+from datetime import date, timedelta
 from typing import Any
 
 from .data import Dataset, money
@@ -56,13 +57,23 @@ def _in_range(date: str, date_from: str | None, date_to: str | None) -> bool:
     return (date_from is None or d >= date_from) and (date_to is None or d <= date_to)
 
 
-def _expected_fee(gross: int, policy: dict[str, Any]) -> int:
-    fee = policy["contract_fee"]
-    return round(gross * fee["percent"]) + fee["fixed_minor"]
+def _expected_fee(gross: int, terms: dict[str, Any]) -> int:
+    return round(gross * terms["card_fee_percent"] / 100) + terms["card_fee_fixed_minor"]
 
 
-def reconcile(ds: Dataset, date_from: str | None = None, date_to: str | None = None) -> dict[str, Any]:
-    """Run ledger<->PSP and PSP<->bank reconciliation for orders created in the date range (inclusive)."""
+def reconcile(ds: Dataset, date_from: str | None = None, date_to: str | None = None, as_of: str | None = None) -> dict[str, Any]:
+    """Run ledger<->PSP and PSP<->bank reconciliation for orders created in the date range (inclusive).
+
+    Fees are checked against the contract version in force on each capture date.
+    A payout with no bank deposit counts as in transit until its contracted payout
+    delay has passed (measured from as_of, default today), and as missing after.
+    """
+    today = date.fromisoformat(as_of) if as_of else date.today()
+    warnings: list[str] = []
+    if not ds.contracts:
+        warnings.append("No contract terms loaded, so fee checks were skipped. Upload your PSP pricing schedule to enable them.")
+    if ds.missing:
+        warnings.append(f"Not imported yet: {', '.join(ds.missing)}. Results only cover the data that is loaded.")
     currency = ds.policy.get("currency", "USD")
     tolerance = ds.policy.get("fee_tolerance_minor", 1)
     orders = [o for o in ds.orders if o["status"] == "captured" and _in_range(o["created_at"], date_from, date_to)]
@@ -95,10 +106,18 @@ def reconcile(ds: Dataset, date_from: str | None = None, date_to: str | None = N
             add("amount_mismatch", o["order_id"], diff, f"Ledger {money(o['amount_minor'], currency)} vs PSP {money(cap['gross_minor'], currency)} ({cap['psp_ref']}); difference {money(diff, currency)}.", psp_ref=cap["psp_ref"])
             clean = False
         for c in caps:
-            expected = _expected_fee(c["gross_minor"], ds.policy)
+            terms = ds.terms_on(c["captured_at"])
+            if terms is None:
+                continue
+            expected = _expected_fee(c["gross_minor"], terms)
             if abs(c["fee_minor"] - expected) > tolerance:
                 over = c["fee_minor"] - expected
-                add("fee_mismatch", c["psp_ref"], over, f"{c['psp_ref']} ({o['order_id']}) fee {money(c['fee_minor'], currency)} vs contracted {money(expected, currency)}; overcharge {money(over, currency)}.", order_id=o["order_id"])
+                add(
+                    "fee_mismatch", c["psp_ref"], over,
+                    f"{c['psp_ref']} ({o['order_id']}) fee {money(c['fee_minor'], currency)} vs contracted {money(expected, currency)} "
+                    f"({terms['card_fee_percent']:g}% + {money(terms['card_fee_fixed_minor'], currency)}, contract {terms['version_id']}); overcharge {money(over, currency)}.",
+                    order_id=o["order_id"], contract_version=terms["version_id"],
+                )
                 clean = False
         if clean:
             matched += 1
@@ -110,15 +129,23 @@ def reconcile(ds: Dataset, date_from: str | None = None, date_to: str | None = N
 
     # Level 2: PSP payout batches vs bank deposits
     batches: dict[str, int] = defaultdict(int)
+    batch_day: dict[str, str] = {}
     for t in psp:
         batches[t["payout_batch_id"]] += t["net_minor"]
-    bank_by_batch = {b["payout_batch_id"]: b for b in ds.bank_settlements}
+        batch_day[t["payout_batch_id"]] = max(batch_day.get(t["payout_batch_id"], ""), t["captured_at"][:10])
+    bank_by_batch = {b["payout_batch_id"]: b for b in ds.bank_settlements if b.get("payout_batch_id")}
     settlements = []
     for batch_id, expected in sorted(batches.items()):
         deposit = bank_by_batch.get(batch_id)
         if deposit is None:
-            add("missing_settlement", batch_id, expected, f"PSP payout {batch_id} for {money(expected, currency)} has no matching bank deposit.")
-            settlements.append({"payout_batch_id": batch_id, "expected": money(expected, currency), "received": None, "status": "missing"})
+            terms = ds.terms_on(batch_day[batch_id])
+            delay = terms["payout_delay_days"] if terms else 2
+            due = date.fromisoformat(batch_day[batch_id]) + timedelta(days=delay)
+            if due >= today:
+                settlements.append({"payout_batch_id": batch_id, "expected": money(expected, currency), "received": None, "status": "in_transit", "due": due.isoformat()})
+                continue
+            add("missing_settlement", batch_id, expected, f"PSP payout {batch_id} for {money(expected, currency)} was due by {due.isoformat()} and has no matching bank deposit.", due=due.isoformat())
+            settlements.append({"payout_batch_id": batch_id, "expected": money(expected, currency), "received": None, "status": "missing", "due": due.isoformat()})
         elif deposit["amount_minor"] != expected:
             diff = deposit["amount_minor"] - expected
             add("settlement_mismatch", batch_id, diff, f"PSP payout {batch_id} expected {money(expected, currency)}, bank received {money(deposit['amount_minor'], currency)} on {deposit['value_date']} ({deposit['bank_txn_id']}); difference {money(diff, currency)}.", bank_txn_id=deposit["bank_txn_id"])
@@ -129,7 +156,9 @@ def reconcile(ds: Dataset, date_from: str | None = None, date_to: str | None = N
     exception_value = sum(abs(b["amount_minor"]) for b in breaks)
     return {
         "period": {"from": date_from, "to": date_to},
+        "as_of": today.isoformat(),
         "data_source": ds.source,
+        "warnings": warnings,
         "summary": {
             "orders_checked": len(orders),
             "orders_fully_matched": matched,
@@ -144,9 +173,9 @@ def reconcile(ds: Dataset, date_from: str | None = None, date_to: str | None = N
     }
 
 
-def explain_break(ds: Dataset, break_id: str) -> dict[str, Any]:
+def explain_break(ds: Dataset, break_id: str, as_of: str | None = None) -> dict[str, Any]:
     """Return the break plus likely causes and next steps. Searches the full date range."""
-    report = reconcile(ds)
+    report = reconcile(ds, as_of=as_of)
     found = next((b for b in report["breaks"] if b["break_id"] == break_id), None)
     if found is None:
         raise ValueError(f"No break with id {break_id}. Run reconcile first to list current breaks.")

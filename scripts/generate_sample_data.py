@@ -141,10 +141,26 @@ def main() -> None:
         "refund_window_days": 30,
         "auto_approve_max_minor": 10000,
         "block_refund_when_dispute_open": True,
-        "contract_fee": {"percent": FEE_PCT, "fixed_minor": FEE_FIXED},
         "fee_tolerance_minor": 1,
         "currency": "USD",
     }
+
+    contracts = [
+        {
+            "version_id": "acmepay-2026-01-01",
+            "psp_name": "AcmePay",
+            "effective_from": "2026-01-01",
+            "currency": "USD",
+            "card_fee_percent": FEE_PCT * 100,
+            "card_fee_fixed_minor": FEE_FIXED,
+            "international_surcharge_percent": 1.0,
+            "chargeback_fee_minor": 1500,
+            "payout_delay_days": 1,
+            "reserve_percent": 0.0,
+            "sources": {"card_fee_percent": "2.9% + USD 0.30 per successful card transaction"},
+            "confirmed_at": "2026-01-01T00:00:00Z",
+        }
+    ]
 
     OUT.mkdir(parents=True, exist_ok=True)
     for name, data in {
@@ -153,6 +169,7 @@ def main() -> None:
         "bank_settlements.json": bank,
         "disputes.json": disputes,
         "policy.json": policy,
+        "contracts.json": contracts,
     }.items():
         (OUT / name).write_text(json.dumps(data, indent=2) + "\n")
     print(f"Wrote sample data to {OUT}")
