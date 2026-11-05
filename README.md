@@ -133,6 +133,8 @@ BRK-settlement_mismatch-PO-20261002    bank deposit USD 12.50 short
 BRK-missing_settlement-PO-20261003     payout overdue
 ```
 
+To see the review without an MCP client, run `python scripts/demo.py review`, or `python scripts/demo.py contract` to watch a misread contract value get caught.
+
 Importing the example exports into an empty workspace reproduces exactly these results; `tests/test_onboarding.py` checks it. See [docs/demo.md](docs/demo.md) for a tool-by-tool morning review.
 
 ## Limits

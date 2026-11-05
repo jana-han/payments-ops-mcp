@@ -117,7 +117,8 @@ def propose(terms: dict[str, Any], sources: dict[str, str] | None = None, docume
         check = _check_source(field, value, sources.get(field), document_text)
         if check["status"] not in ("verified", "not_checked"):
             warnings.append(f"{label}: {check['note']}")
-        display = f"{value:g}%" if unit == "percent" else money(round(value * 100), currency) if unit == "major" else f"{int(value)} days"
+        days = int(value)
+        display = f"{value:g}%" if unit == "percent" else money(round(value * 100), currency) if unit == "major" else f"{days} day{'' if days == 1 else 's'}"
         checks.append({"field": field, "label": label, "value": display, "source": sources.get(field), **check})
 
     current = None

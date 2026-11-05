@@ -48,7 +48,7 @@ The agent reads `acmepay_pricing_schedule.md`, extracts the fee terms, and calls
     {
       "field": "payout_delay_days",
       "label": "Payout delay (days after capture)",
-      "value": "1 days",
+      "value": "1 day",
       "source": "1 business day after capture (T+1)",
       "status": "verified",
       "note": "Quote found in the document and contains the value."
