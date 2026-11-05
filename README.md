@@ -108,6 +108,16 @@ claude mcp add payments-ops -- payments-ops-mcp
 
 Then ask: *"Run my daily payments ops review as of 2026-11-05"*, or *"Set up payments-ops with my own data"* to start onboarding.
 
+### Add the skill
+
+[`skills/payments-ops/SKILL.md`](skills/payments-ops/SKILL.md) teaches an agent when and how to use these tools: the morning review, chargebacks, refund checks and onboarding, plus the rules it must keep (never claim money moved, use amounts exactly as returned, confirm before saving). For Claude Code, copy the folder into `~/.claude/skills/` (or `.claude/skills/` in a project). `tests/test_skill.py` fails if the skill ever names a tool or field the server doesn't have.
+
+Install the server straight from GitHub if you only want to use it:
+
+```bash
+pip install git+https://github.com/jana-han/payments-ops-mcp
+```
+
 ## The sample data
 
 Fictional: one merchant, one PSP, 36 card orders in USD over three days, six open chargebacks. Seven problems are planted on purpose (see `scripts/generate_sample_data.py`). A run finds all seven:
