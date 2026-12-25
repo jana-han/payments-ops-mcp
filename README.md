@@ -1,5 +1,7 @@
 # payments-ops-mcp
 
+![Terminal demo: reconciliation breaks and open disputes on the bundled sample data](docs/demo.gif)
+
 An MCP server that lets an AI agent do a payments ops analyst's morning: reconcile the ledger against the PSP and the bank, triage chargebacks, and check refunds against policy.
 
 Setup takes minutes, not an IT project. Share your PSP contract and the exports you already download; the agent reads them, the code checks them, you confirm, and the review is ready.
