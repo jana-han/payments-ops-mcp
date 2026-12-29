@@ -4,7 +4,9 @@ import asyncio
 import json
 from pathlib import Path
 
-from payments_ops_mcp.server import mcp
+import pytest
+
+from payments_ops_mcp.server import ToolError, mcp
 
 READ_ONLY_TOOLS = {
     "reconcile_payments",
@@ -67,3 +69,15 @@ def test_contract_flow_through_mcp():
     saved = call("save_contract_terms", {"proposal_id": proposal["proposal_id"], "confirmed": True})
     assert saved["saved"] is True
     assert call("list_data_sources", {})["mode"] == "sample"  # no transactions imported yet
+
+
+@pytest.mark.parametrize(
+    ("name", "args", "message"),
+    [
+        ("explain_reconciliation_break", {"break_id": "nope"}, "Run reconcile first"),
+        ("triage_dispute", {"dispute_id": "nope"}, "No dispute with id nope"),
+    ],
+)
+def test_expected_errors_reach_the_agent(name, args, message):
+    with pytest.raises(ToolError, match=message):
+        call(name, args)

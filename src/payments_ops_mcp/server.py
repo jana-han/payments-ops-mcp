@@ -10,15 +10,19 @@ Run over stdio (for Claude Desktop, Claude Code and other MCP clients):
 
 from __future__ import annotations
 
+import functools
 import json
+from collections.abc import Callable
 from typing import Any
 
 from mcp.types import ToolAnnotations
 
 try:  # MCP Python SDK 2.x
     from mcp.server.mcpserver import MCPServer as _Server
+    from mcp.server.mcpserver.exceptions import ToolError
 except ImportError:  # MCP Python SDK 1.x
     from mcp.server.fastmcp import FastMCP as _Server  # type: ignore[no-redef]
+    from mcp.server.fastmcp.exceptions import ToolError  # type: ignore[no-redef]
 
 from . import contracts, data, disputes, imports, reconciliation, refunds
 
@@ -42,12 +46,32 @@ WORKSPACE_WRITE = ToolAnnotations(read_only_hint=False, destructive_hint=False, 
 mcp = _Server("payments-ops", instructions=INSTRUCTIONS)
 
 
+def _tool(annotations: ToolAnnotations) -> Callable[[Callable[..., Any]], Callable[..., Any]]:
+    """Register a tool whose expected errors reach the agent with their message.
+
+    SDK 2.x hides the text of unexpected exceptions, so errors written to tell the
+    agent what to do next are re-raised as ToolError.
+    """
+
+    def register(fn: Callable[..., Any]) -> Callable[..., Any]:
+        @functools.wraps(fn)
+        def wrapper(*args: Any, **kwargs: Any) -> Any:
+            try:
+                return fn(*args, **kwargs)
+            except (ValueError, PermissionError) as exc:
+                raise ToolError(str(exc)) from exc
+
+        return mcp.tool(annotations=annotations)(wrapper)
+
+    return register
+
+
 def _ds() -> data.Dataset:
     # Reloaded per call so edited exports are picked up without a restart.
     return data.load()
 
 
-@mcp.tool(annotations=READ_ONLY)
+@_tool(READ_ONLY)
 def reconcile_payments(date_from: str | None = None, date_to: str | None = None, as_of: str | None = None) -> dict[str, Any]:
     """Three-way reconciliation of the order ledger, PSP captures and bank deposits.
 
@@ -65,7 +89,7 @@ def reconcile_payments(date_from: str | None = None, date_to: str | None = None,
     return reconciliation.reconcile(_ds(), date_from, date_to, as_of)
 
 
-@mcp.tool(annotations=READ_ONLY)
+@_tool(READ_ONLY)
 def explain_reconciliation_break(break_id: str, as_of: str | None = None) -> dict[str, Any]:
     """Explain one reconciliation break: what happened, likely causes, next steps and any related open disputes.
 
@@ -76,7 +100,7 @@ def explain_reconciliation_break(break_id: str, as_of: str | None = None) -> dic
     return reconciliation.explain_break(_ds(), break_id, as_of)
 
 
-@mcp.tool(annotations=READ_ONLY)
+@_tool(READ_ONLY)
 def list_open_disputes(as_of: str | None = None) -> list[dict[str, Any]]:
     """List chargebacks that need a response, most urgent first.
 
@@ -86,7 +110,7 @@ def list_open_disputes(as_of: str | None = None) -> list[dict[str, Any]]:
     return disputes.list_disputes(_ds(), "needs_response", as_of)
 
 
-@mcp.tool(annotations=READ_ONLY)
+@_tool(READ_ONLY)
 def triage_dispute(dispute_id: str, as_of: str | None = None) -> dict[str, Any]:
     """Assess one chargeback: reason code, evidence on file, win likelihood and a fight/review/accept recommendation.
 
@@ -97,7 +121,7 @@ def triage_dispute(dispute_id: str, as_of: str | None = None) -> dict[str, Any]:
     return disputes.triage(_ds(), dispute_id, as_of)
 
 
-@mcp.tool(annotations=READ_ONLY)
+@_tool(READ_ONLY)
 def draft_evidence_pack(dispute_id: str, as_of: str | None = None) -> str:
     """Draft a plain-text evidence pack for a chargeback, for a person to review and submit.
 
@@ -108,7 +132,7 @@ def draft_evidence_pack(dispute_id: str, as_of: str | None = None) -> str:
     return disputes.evidence_pack(_ds(), dispute_id, as_of)
 
 
-@mcp.tool(annotations=READ_ONLY)
+@_tool(READ_ONLY)
 def check_refund_policy(order_id: str, amount: float, reason: str, as_of: str | None = None) -> dict[str, Any]:
     """Check whether a refund is allowed and who must approve it. Does NOT issue the refund.
 
@@ -125,7 +149,7 @@ def check_refund_policy(order_id: str, amount: float, reason: str, as_of: str | 
 
 # ---------- onboarding: data sources ----------
 
-@mcp.tool(annotations=READ_ONLY)
+@_tool(READ_ONLY)
 def list_data_sources() -> dict[str, Any]:
     """Show what data is loaded: sample or workspace mode, row counts, date ranges, contract versions,
     mapping profiles and which files are not imported yet. Call this first when setting up."""
@@ -134,7 +158,7 @@ def list_data_sources() -> dict[str, Any]:
 
 # ---------- onboarding: contract terms ----------
 
-@mcp.tool(annotations=WORKSPACE_WRITE)
+@_tool(WORKSPACE_WRITE)
 def propose_contract_terms(
     psp_name: str,
     effective_from: str,
@@ -177,7 +201,7 @@ def propose_contract_terms(
     return contracts.propose({k: v for k, v in terms.items() if v is not None}, sources, document_text)
 
 
-@mcp.tool(annotations=WORKSPACE_WRITE)
+@_tool(WORKSPACE_WRITE)
 def save_contract_terms(proposal_id: str, confirmed: bool) -> dict[str, Any]:
     """Save proposed contract terms as a new version. Only call after the person has explicitly confirmed them.
 
@@ -188,7 +212,7 @@ def save_contract_terms(proposal_id: str, confirmed: bool) -> dict[str, Any]:
     return contracts.save(proposal_id, confirmed)
 
 
-@mcp.tool(annotations=READ_ONLY)
+@_tool(READ_ONLY)
 def list_contract_versions() -> list[dict[str, Any]]:
     """List the contract term versions on file with their effective dates."""
     return contracts.list_versions()
@@ -196,7 +220,7 @@ def list_contract_versions() -> list[dict[str, Any]]:
 
 # ---------- onboarding: imports ----------
 
-@mcp.tool(annotations=READ_ONLY)
+@_tool(READ_ONLY)
 def preview_import(target: str, file_path: str | None = None, content: str | None = None, profile_name: str | None = None) -> dict[str, Any]:
     """Look at an export before importing it: detects CSV or CAMT.053, suggests a column mapping
     (or uses a matching saved profile), and shows normalised sample rows and errors.
@@ -210,7 +234,7 @@ def preview_import(target: str, file_path: str | None = None, content: str | Non
     return imports.preview(target, file_path, content, profile_name)
 
 
-@mcp.tool(annotations=WORKSPACE_WRITE)
+@_tool(WORKSPACE_WRITE)
 def save_mapping_profile(
     name: str,
     target: str,
@@ -237,7 +261,7 @@ def save_mapping_profile(
     return imports.save_profile(name, target, columns, amount_unit, defaults, value_maps, date_format, batch_ref_pattern)
 
 
-@mcp.tool(annotations=WORKSPACE_WRITE)
+@_tool(WORKSPACE_WRITE)
 def import_transactions(
     target: str,
     profile_name: str | None = None,
