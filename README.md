@@ -1,5 +1,7 @@
 # payments-ops-mcp
 
+[![CI](https://github.com/jana-han/payments-ops-mcp/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/jana-han/payments-ops-mcp/actions/workflows/ci.yml)
+
 ![Terminal demo: reconciliation breaks and open disputes on the bundled sample data](docs/demo.gif)
 
 An MCP server that lets an AI agent do a payments ops analyst's morning: reconcile the ledger against the PSP and the bank, triage chargebacks, and check refunds against policy.
@@ -83,7 +85,7 @@ The workspace is `~/.payments-ops-mcp`, or `PAYMENTS_OPS_DATA_DIR` if set. Until
 ## Quick start
 
 ```bash
-git clone <this repo> && cd payments-ops-mcp
+git clone https://github.com/jana-han/payments-ops-mcp && cd payments-ops-mcp
 pip install -e ".[dev]"
 pytest
 ```
